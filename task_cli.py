@@ -33,10 +33,13 @@ def listar():
     for tarefa in tarefas:
         criada_em = datetime.fromisoformat(tarefa['createdAt']).strftime("%d/%m/%Y %H:%M")
         print(f"[{tarefa['id']}] {tarefa['description']} | {tarefa['status']} | criada em {criada_em}")
-    
+
+
+def atualizar(id_tarefa, descricao):
+    print(f"Atualizando tarefa {id_tarefa} com a descrição: {descricao}")    
     
 def main(): 
-        
+    
     if len(sys.argv) == 1:
         print("uso: py task_cli.py <comando> [argumentos]")
         sys.exit(1)
@@ -54,6 +57,21 @@ def main():
     
     if comando == "list":
         listar()
+        return
+    
+    if comando == "update":
+        if len(sys.argv) < 4:
+            print("uso: py task_cli.py update <id> \"<descrição>\"")
+            sys.exit(1)
+        
+        try:
+            id_tarefa = int(sys.argv[2])
+        except ValueError:
+            print("Erro: o ID precisa ser um número.")
+            sys.exit(1)
+        
+        descricao = sys.argv[3]
+        atualizar(id_tarefa, descricao)
         return
     
     print(f"Erro: comando desconhecido: {comando}")
