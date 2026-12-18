@@ -1,5 +1,6 @@
 # ambiente virtual
 .venv/
+venv/
 
 # arquivos compilados do Python
 __pycache__/
@@ -11,5 +12,5 @@ __pycache__/
 # configurações do editor
 .vscode/
 
-# dados gerados pelo jogo (se fizer o extra de recordes)
+# dados das tarefas
 tasks.json
