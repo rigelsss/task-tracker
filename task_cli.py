@@ -1,6 +1,7 @@
 import sys
 from armazenamento import carregar_tarefas, salvar_tarefas
 from tarefa import Tarefa
+from datetime import datetime
 
 def proximo_id(tarefas):
     ids = []
@@ -22,6 +23,18 @@ def adicionar(descricao):
     print(f"Tarefa adicionada com sucesso (ID: {novo_id})")
     
     
+    
+def listar():
+    tarefas = carregar_tarefas()
+    if not tarefas:
+        print("Nenhuma tarefa cadastrada.")
+        return
+
+    for tarefa in tarefas:
+        criada_em = datetime.fromisoformat(tarefa['createdAt']).strftime("%d/%m/%Y %H:%M")
+        print(f"[{tarefa['id']}] {tarefa['description']} | {tarefa['status']} | criada em {criada_em}")
+    
+    
 def main(): 
         
     if len(sys.argv) == 1:
@@ -39,6 +52,9 @@ def main():
         adicionar(descricao)
         return
     
+    if comando == "list":
+        listar()
+        return
     
     print(f"Erro: comando desconhecido: {comando}")
     sys.exit(1)
