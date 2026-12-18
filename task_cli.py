@@ -61,6 +61,21 @@ def remover(id_tarefa):
     
     print(f"Erro: tarefa {id_tarefa} não encontrada.")
     sys.exit(1)
+    
+    
+def mudar_status(id_tarefa, novo_status):
+    tarefas = carregar_tarefas()
+    
+    for tarefa in tarefas:
+        if tarefa["id"] == id_tarefa:
+            tarefa["status"] = novo_status
+            agora = datetime.now().isoformat()
+            tarefa["updatedAt"] = agora
+            salvar_tarefas(tarefas)
+            return
+    
+    print(f"Erro: tarefa {id_tarefa} não encontrada.")
+    sys.exit(1)
 
 def main(): 
 
@@ -112,6 +127,36 @@ def main():
         
         remover(id_tarefa)
         print(f"Tarefa removida com sucesso (ID: {id_tarefa})")
+        return
+    
+    if comando == "mark-in-progress":
+        if len(sys.argv) < 3:
+            print("uso: py task_cli.py mark-in-progress <id>")
+            sys.exit(1)
+            
+        try:
+            id_tarefa = int(sys.argv[2])
+        except ValueError:
+            print("Erro: o ID precisa ser um número.")
+            sys.exit(1)
+        
+        mudar_status(id_tarefa, "in-progress")
+        print(f"Tarefa marcada como in-progress (ID: {id_tarefa})")
+        return
+    
+    if comando == "mark-done":
+        if len(sys.argv) < 3:
+            print("uso: py task_cli.py mark-done <id>")
+            sys.exit(1)
+            
+        try:
+            id_tarefa = int(sys.argv[2])
+        except ValueError:
+            print("Erro: o ID precisa ser um número.")
+            sys.exit(1)
+        
+        mudar_status(id_tarefa, "done")
+        print(f"Tarefa marcada como done (ID: {id_tarefa})")
         return
 
     print(f"Erro: comando desconhecido: {comando}")
