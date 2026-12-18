@@ -3,6 +3,8 @@ from armazenamento import carregar_tarefas, salvar_tarefas
 from tarefa import Tarefa
 from datetime import datetime
 
+STATUS_POSSIVEIS = ["todo", "in-progress", "done"]
+
 def proximo_id(tarefas):
     ids = []
     if not tarefas:
@@ -24,15 +26,22 @@ def adicionar(descricao):
     
     
     
-def listar():
+def listar(status=None):
     tarefas = carregar_tarefas()
     if not tarefas:
         print("Nenhuma tarefa cadastrada.")
         return
+    
+    tarefas_mostradas = 0
 
     for tarefa in tarefas:
-        criada_em = datetime.fromisoformat(tarefa['createdAt']).strftime("%d/%m/%Y %H:%M")
-        print(f"[{tarefa['id']}] {tarefa['description']} | {tarefa['status']} | criada em {criada_em}")
+        if status is None or tarefa["status"] == status:
+            tarefas_mostradas += 1
+            criada_em = datetime.fromisoformat(tarefa['createdAt']).strftime("%d/%m/%Y %H:%M")
+            print(f"[{tarefa['id']}] {tarefa['description']} | {tarefa['status']} | criada em {criada_em}")
+
+    if tarefas_mostradas == 0:
+        print(f"Nenhuma tarefa com status \"{status}\".")
 
 
 def atualizar(id_tarefa, descricao):
@@ -95,7 +104,16 @@ def main():
         return
     
     if comando == "list":
-        listar()
+        if len(sys.argv) >= 3:
+            status = sys.argv[2]
+            if status not in STATUS_POSSIVEIS:
+                print(f"Erro: status inválido: {status}. Use todo, in-progress ou done.")
+                sys.exit(1)            
+
+            listar(status)
+
+        else:
+            listar()
         return
     
     if comando == "update":
