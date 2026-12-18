@@ -36,10 +36,21 @@ def listar():
 
 
 def atualizar(id_tarefa, descricao):
-    print(f"Atualizando tarefa {id_tarefa} com a descrição: {descricao}")    
+    tarefas = carregar_tarefas()
     
+    for tarefa in tarefas:
+        if tarefa["id"] == id_tarefa:
+            agora = datetime.now().isoformat()
+            tarefa["description"] = descricao
+            tarefa["updatedAt"] = agora
+            salvar_tarefas(tarefas)
+            return
+    
+    print(f"Erro: tarefa {id_tarefa} não encontrada.")
+    sys.exit(1)
+
 def main(): 
-    
+
     if len(sys.argv) == 1:
         print("uso: py task_cli.py <comando> [argumentos]")
         sys.exit(1)
@@ -72,10 +83,12 @@ def main():
         
         descricao = sys.argv[3]
         atualizar(id_tarefa, descricao)
+        print(f"Tarefa atualizada com sucesso (ID: {id_tarefa})")
         return
     
     print(f"Erro: comando desconhecido: {comando}")
     sys.exit(1)
+    
             
 if __name__ == "__main__":
     main()
