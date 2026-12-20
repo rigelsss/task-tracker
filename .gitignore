@@ -14,3 +14,5 @@ __pycache__/
 
 # dados das tarefas
 tasks.json
+*.bak
+*.bak2
