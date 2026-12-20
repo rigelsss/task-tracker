@@ -2,6 +2,8 @@ import json
 import sys
 
 ARQUIVO = "tasks.json"
+CAMPOS_OBRIGATORIOS = ["id", "description", "status", "createdAt", "updatedAt"]
+
 
 def carregar_tarefas() -> list:
     try:
@@ -18,6 +20,17 @@ def carregar_tarefas() -> list:
     if not isinstance(tarefas, list):
         print(f"Erro: {ARQUIVO} está com formato inválido.")
         sys.exit(1)
+    
+    for tarefa in tarefas:
+        if not isinstance(tarefa, dict):
+            print(f"Erro: {ARQUIVO} está com formato inválido.")
+            sys.exit(1)
+            
+        for campo in CAMPOS_OBRIGATORIOS:
+            if campo not in tarefa:
+                print(f"Erro: {ARQUIVO} está com formato inválido.")
+                sys.exit(1)
+    
     
     return tarefas
 
