@@ -16,6 +16,24 @@ def proximo_id(tarefas):
         
     return max_id + 1
 
+
+def buscar_tarefa(tarefas: list, id_tarefa: int) -> dict:
+    for tarefa in tarefas:
+        if tarefa["id"] == id_tarefa:
+            return tarefa
+        
+    print(f"Erro: tarefa {id_tarefa} não encontrada.")
+    sys.exit(1)
+    
+    
+def converter_id(id_str: str) -> int:
+    try:
+        return int(id_str)
+    except ValueError:
+        print("Erro: o ID precisa ser um número.")
+        sys.exit(1) 
+        
+           
 def adicionar(descricao):
     tarefas = carregar_tarefas()
     novo_id = proximo_id(tarefas)
@@ -23,7 +41,6 @@ def adicionar(descricao):
     tarefas.append(objeto_tarefa.to_dict())
     salvar_tarefas(tarefas)
     print(f"Tarefa adicionada com sucesso (ID: {novo_id})")
-    
     
     
 def listar(status=None):
@@ -46,54 +63,33 @@ def listar(status=None):
 
 def atualizar(id_tarefa, descricao):
     tarefas = carregar_tarefas()
-    
-    for tarefa in tarefas:
-        if tarefa["id"] == id_tarefa:
-            agora = datetime.now().isoformat()
-            tarefa["description"] = descricao
-            tarefa["updatedAt"] = agora
-            salvar_tarefas(tarefas)
-            return
-    
-    print(f"Erro: tarefa {id_tarefa} não encontrada.")
-    sys.exit(1)
+        
+    tarefa = buscar_tarefa(tarefas, id_tarefa)
+    agora = datetime.now().isoformat()
+    tarefa["description"] = descricao
+    tarefa["updatedAt"] = agora
+    salvar_tarefas(tarefas)
+
     
     
 def remover(id_tarefa):
     tarefas = carregar_tarefas()
     
-    for tarefa in tarefas:
-        if tarefa["id"] == id_tarefa:
-            tarefas.remove(tarefa)
-            salvar_tarefas(tarefas)
-            return
-    
-    print(f"Erro: tarefa {id_tarefa} não encontrada.")
-    sys.exit(1)
+    tarefa = buscar_tarefa(tarefas, id_tarefa)
+    tarefas.remove(tarefa)
+    salvar_tarefas(tarefas)
     
     
 def mudar_status(id_tarefa, novo_status):
     tarefas = carregar_tarefas()
     
-    for tarefa in tarefas:
-        if tarefa["id"] == id_tarefa:
-            tarefa["status"] = novo_status
-            agora = datetime.now().isoformat()
-            tarefa["updatedAt"] = agora
-            salvar_tarefas(tarefas)
-            return
-    
-    print(f"Erro: tarefa {id_tarefa} não encontrada.")
-    sys.exit(1)
-    
-def converter_id(id_str: str) -> int:
-    try:
-        return int(id_str)
-    except ValueError:
-        print("Erro: o ID precisa ser um número.")
-        sys.exit(1)
-
-
+    tarefa = buscar_tarefa(tarefas, id_tarefa)
+    tarefa["status"] = novo_status
+    agora = datetime.now().isoformat()
+    tarefa["updatedAt"] = agora
+    salvar_tarefas(tarefas)
+        
+           
 def main(): 
 
     if len(sys.argv) == 1:
