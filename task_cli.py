@@ -27,7 +27,8 @@ def main():
             sys.exit(1)
 
         descricao = sys.argv[2]
-        adicionar(descricao)
+        novo_id = adicionar(descricao)
+        print(f"Tarefa adicionada com sucesso (ID: {novo_id})")
         return
     
     if comando == "list":

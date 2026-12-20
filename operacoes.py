@@ -31,7 +31,8 @@ def adicionar(descricao):
     objeto_tarefa = Tarefa(novo_id, descricao)
     tarefas.append(objeto_tarefa.to_dict())
     salvar_tarefas(tarefas)
-    print(f"Tarefa adicionada com sucesso (ID: {novo_id})")
+    return novo_id
+
 
 def listar(status=None):
     tarefas = carregar_tarefas()
