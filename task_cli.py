@@ -85,6 +85,14 @@ def mudar_status(id_tarefa, novo_status):
     
     print(f"Erro: tarefa {id_tarefa} não encontrada.")
     sys.exit(1)
+    
+def converter_id(id_str: str) -> int:
+    try:
+        return int(id_str)
+    except ValueError:
+        print("Erro: o ID precisa ser um número.")
+        sys.exit(1)
+
 
 def main(): 
 
@@ -121,11 +129,7 @@ def main():
             print("uso: py task_cli.py update <id> \"<descrição>\"")
             sys.exit(1)
         
-        try:
-            id_tarefa = int(sys.argv[2])
-        except ValueError:
-            print("Erro: o ID precisa ser um número.")
-            sys.exit(1)
+        id_tarefa = converter_id(sys.argv[2])
         
         descricao = sys.argv[3]
         atualizar(id_tarefa, descricao)
@@ -137,11 +141,7 @@ def main():
             print("uso: py task_cli.py delete <id>")
             sys.exit(1)
             
-        try:
-            id_tarefa = int(sys.argv[2])
-        except ValueError:
-            print("Erro: o ID precisa ser um número.")
-            sys.exit(1)
+        id_tarefa = converter_id(sys.argv[2])
         
         remover(id_tarefa)
         print(f"Tarefa removida com sucesso (ID: {id_tarefa})")
@@ -152,11 +152,7 @@ def main():
             print("uso: py task_cli.py mark-in-progress <id>")
             sys.exit(1)
             
-        try:
-            id_tarefa = int(sys.argv[2])
-        except ValueError:
-            print("Erro: o ID precisa ser um número.")
-            sys.exit(1)
+        id_tarefa = converter_id(sys.argv[2])
         
         mudar_status(id_tarefa, "in-progress")
         print(f"Tarefa marcada como in-progress (ID: {id_tarefa})")
@@ -167,11 +163,7 @@ def main():
             print("uso: py task_cli.py mark-done <id>")
             sys.exit(1)
             
-        try:
-            id_tarefa = int(sys.argv[2])
-        except ValueError:
-            print("Erro: o ID precisa ser um número.")
-            sys.exit(1)
+        id_tarefa = converter_id(sys.argv[2])
         
         mudar_status(id_tarefa, "done")
         print(f"Tarefa marcada como done (ID: {id_tarefa})")
